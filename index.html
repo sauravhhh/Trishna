@@ -270,8 +270,10 @@
     .dropcap{ font-size:3.2rem; }
   }
 </style>
+<script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
+<div id="bgMusic" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true"></div>
 
 <div class="glow"></div>
 <div class="motes" id="motes"></div>
@@ -291,19 +293,19 @@
 <section class="gallery section-pad">
   <div class="wrap">
     <h2 class="section-head">A few of my favourite you's 📸</h2>
-    <p class="section-sub">Sunflower afternoons, dressed-up nights, and that one hilltop where you almost dropped your sunglasses off the roof....every version of you is my favourite version.</p>
+    <p class="section-sub">Dressed-up nights, pink sarees, and that smile....every version of you is my favourite version.</p>
     <div class="collage">
       <figure class="frame tilt-l">
-        <img src="trishna-1.png" alt="Sunflowers at golden hour">
-        <figcaption>golden hour, but make it iconic 🌻</figcaption>
+        <img src="trishna-1.jpg" alt="Trishna in a pink saree under a street light at night">
+        <figcaption>pretty in pink 💗</figcaption>
       </figure>
       <figure class="frame tilt-n">
-        <img src="trishna-2.png" alt="A rooftop dinner under fairy lights">
+        <img src="trishna-2.jpg" alt="Trishna in a pink saree sitting on the stairs">
         <figcaption>main character energy at night ✨</figcaption>
       </figure>
       <figure class="frame tilt-r">
-        <img src="trishna-3.png" alt="A hillside city at sunset">
-        <figcaption>chasing views (and good selfies) 🏙️</figcaption>
+        <img src="trishna-3.jpg" alt="Trishna in a pink salwar sitting outside at night">
+        <figcaption>my favourite view 🌸</figcaption>
       </figure>
     </div>
   </div>
@@ -378,6 +380,25 @@
 </footer>
 
 <script>
+
+  // ---------- Background music (hidden, no controls) ----------
+  var bgPlayer = null, bgStarted = false;
+  function onYouTubeIframeAPIReady(){
+    bgPlayer = new YT.Player('bgMusic', {
+      videoId: 'lVXhmXTonIU',
+      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: 'lVXhmXTonIU', playsinline: 1, modestbranding: 1 },
+      events: { onReady: function(e){ e.target.setVolume(70); tryPlay(); } }
+    });
+  }
+  function tryPlay(){
+    if(bgStarted || !bgPlayer || !bgPlayer.playVideo) return;
+    bgPlayer.playVideo();
+    bgStarted = true;
+  }
+  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+    document.addEventListener(ev, tryPlay, { once: true, passive: true });
+  });
+
   // ---------- Floating motes ----------
   const motesEl = document.getElementById('motes');
   const MOTE_COUNT = 18;
